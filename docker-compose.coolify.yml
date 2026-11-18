@@ -91,11 +91,15 @@ services:
       context: .
       dockerfile: deploy/openbao/Dockerfile
     restart: unless-stopped
+    # serve.sh unseals it after every restart with the key openbao-init saved.
+    entrypoint: ["/usr/bin/dumb-init", "/bin/sh", "/serve.sh"]
     command: ["server"]
     environment:
       BAO_LOCAL_CONFIG: |
         {"storage":{"file":{"path":"/openbao/file"}},"listener":{"tcp":{"address":"0.0.0.0:8200","tls_disable":true}},"api_addr":"http://openbao:8200","ui":false,"disable_mlock":true}
-    volumes: [openbao-data:/openbao/file]
+    volumes:
+      - openbao-data:/openbao/file
+      - openbao-init:/state:ro
     healthcheck:
       # 200 active, 501 not initialised, 503 sealed: the server is up either way.
       test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8200/v1/sys/seal-status"]

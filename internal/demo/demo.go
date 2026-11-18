@@ -137,6 +137,13 @@ func (m *Manager) builtAt(ctx context.Context) (time.Time, error) {
 // Rebuild wipes the workspace's data and builds it again.
 func (m *Manager) Rebuild(ctx context.Context) error {
 	start := time.Now()
+	// Every demo record is signed: with the vault sealed or down the rebuild would
+	// wipe the workspace and then fail, leaving it empty. Keep the old data instead.
+	if m.Keys != nil {
+		if err := m.Keys.Health(ctx); err != nil {
+			return fmt.Errorf("signing keys unavailable, workspace kept as it is: %w", err)
+		}
+	}
 	slog.Info("demo: rebuilding the demo workspace")
 	if err := m.ensureOrg(ctx); err != nil {
 		return fmt.Errorf("organisation: %w", err)
