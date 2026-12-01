@@ -43,6 +43,8 @@ type Server struct {
 	Notify   *alerts.Notifier
 	Version  string
 	Started  time.Time
+	// DemoStatus reports the demo workspace on /readyz (nil when the demo tenant is off).
+	DemoStatus func() map[string]any
 
 	keys *keyCache
 }

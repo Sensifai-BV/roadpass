@@ -16,6 +16,7 @@ import (
 	"fmt"
 	"log/slog"
 	"net/http"
+	"sync"
 	"time"
 
 	"github.com/sensifai/roadpass/internal/alerts"
@@ -45,6 +46,42 @@ type Manager struct {
 	Keys    *keyring.Keyring
 	Alerts  *alerts.DB
 	Handler http.Handler // the API, called in-process
+
+	mu      sync.Mutex
+	lastErr string    // why the latest rebuild attempt failed; empty after a success
+	failAt  time.Time // when it failed
+}
+
+// retryAfter is the wait after a failed rebuild. It is short: until a rebuild
+// succeeds the workspace is stale (vault down) or empty (failed after the wipe).
+const retryAfter = time.Minute
+
+func (m *Manager) setResult(err error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if err == nil {
+		m.lastErr, m.failAt = "", time.Time{}
+		return
+	}
+	m.lastErr, m.failAt = err.Error(), time.Now().UTC()
+}
+
+// Status is shown on /readyz: when the workspace was last completely built and,
+// if the latest attempt failed, why. It never fails readiness.
+func (m *Manager) Status() map[string]any {
+	out := map[string]any{"resetHourUtc": m.Cfg.DemoResetHour}
+	if at, err := m.builtAt(context.Background()); err == nil {
+		out["builtAt"] = at.Format(time.RFC3339)
+		out["stale"] = at.Before(m.lastReset(time.Now().UTC()))
+	} else {
+		out["builtAt"], out["stale"] = nil, true
+	}
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if m.lastErr != "" {
+		out["lastError"], out["failedAt"] = m.lastErr, m.failAt.Format(time.RFC3339)
+	}
+	return out
 }
 
 // Member is one demo user.
@@ -139,10 +176,8 @@ func (m *Manager) Rebuild(ctx context.Context) error {
 	start := time.Now()
 	// Every demo record is signed: with the vault sealed or down the rebuild would
 	// wipe the workspace and then fail, leaving it empty. Keep the old data instead.
-	if m.Keys != nil {
-		if err := m.Keys.Health(ctx); err != nil {
-			return fmt.Errorf("signing keys unavailable, workspace kept as it is: %w", err)
-		}
+	if err := m.preflight(ctx); err != nil {
+		return fmt.Errorf("not ready, workspace kept as it is: %w", err)
 	}
 	slog.Info("demo: rebuilding the demo workspace")
 	if err := m.ensureOrg(ctx); err != nil {
@@ -161,13 +196,36 @@ func (m *Manager) Rebuild(ctx context.Context) error {
 		return fmt.Errorf("profile: %w", err)
 	}
 	if err := m.populate(ctx); err != nil {
-		return fmt.Errorf("data: %w", err)
+		return fmt.Errorf("data (workspace is empty until the next success): %w", err)
 	}
 	_ = m.Cache.Invalidate(ctx)
 	if err := m.St.Audit(ctx, OrgID, "system", "demo.built", OrgID, map[string]any{"tookMs": time.Since(start).Milliseconds()}); err != nil {
 		return err
 	}
 	slog.Info("demo: workspace ready", "took", time.Since(start).Round(time.Second))
+	return nil
+}
+
+// preflight checks everything a rebuild needs before it deletes anything.
+func (m *Manager) preflight(ctx context.Context) error {
+	c, cancel := context.WithTimeout(ctx, 10*time.Second)
+	defer cancel()
+	if err := m.St.DB.Ping(c); err != nil {
+		return fmt.Errorf("postgres: %w", err)
+	}
+	if m.CH != nil {
+		if err := m.CH.C.Ping(c); err != nil {
+			return fmt.Errorf("clickhouse: %w", err)
+		}
+	}
+	if err := m.Cache.R.Ping(c).Err(); err != nil {
+		return fmt.Errorf("redis: %w", err)
+	}
+	if m.Keys != nil {
+		if err := m.Keys.Health(c); err != nil {
+			return fmt.Errorf("signing keys: %w", err)
+		}
+	}
 	return nil
 }
 

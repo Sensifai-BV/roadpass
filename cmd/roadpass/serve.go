@@ -121,9 +121,14 @@ func cmdServe(ctx context.Context, cfg config.Config, args []string) error {
 	srv := &api.Server{Cfg: cfg, St: d.st, CH: d.ch, Cache: d.cache, Ledger: d.led, Keyring: d.keys, Notify: d.notify, Version: version, Started: time.Now(),
 		Ingest: &ingest.Service{St: d.st, Cache: d.cache, Keys: d.keys}, Passport: &passport.Builder{St: d.st}}
 	srv.AnnounceSetup(ctx)
-	handler := srv.Handler()
+	var dm *demo.Manager
 	if cfg.DemoTenant {
-		dm := &demo.Manager{Cfg: cfg, St: d.st, CH: d.ch, Cache: d.cache, Keys: d.keys, Alerts: d.notify.DB, Handler: handler}
+		dm = &demo.Manager{Cfg: cfg, St: d.st, CH: d.ch, Cache: d.cache, Keys: d.keys, Alerts: d.notify.DB}
+		srv.DemoStatus = dm.Status
+	}
+	handler := srv.Handler()
+	if dm != nil {
+		dm.Handler = handler
 		go dm.Run(ctx)
 	}
 	if *withWorker {

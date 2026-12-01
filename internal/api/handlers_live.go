@@ -44,6 +44,9 @@ func (s *Server) readyz(w http.ResponseWriter, r *http.Request) {
 	} else {
 		out["ledger"] = "ok"
 	}
+	if s.DemoStatus != nil {
+		out["demo"] = s.DemoStatus()
+	}
 	if st, err := s.St.SealStatistics(ctx); err == nil {
 		out["unsealed"] = st.Pending
 	}
