@@ -261,3 +261,24 @@ func TestMixClosesExactly(t *testing.T) {
 		t.Fatalf("mix sums to %.9f", sum)
 	}
 }
+
+func TestParseRealLCAResult(t *testing.T) {
+	raw, err := os.ReadFile("testdata/calc_asis.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	res, err := ParseResults(raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(res) != 3 || res[0].Name != "climate change" || res[1].Name != "climate change: fossil" || res[2].Name != "acidification" {
+		t.Fatalf("order: %+v", res)
+	}
+	cc := res[0]
+	if cc.Unit != "kg CO2-Eq" || len(cc.Phases) != 2 || cc.Value <= 0 {
+		t.Fatalf("climate change: %+v", cc)
+	}
+	if d := cc.Value - cc.Phases[0].Value - cc.Phases[1].Value; d > 1e-9 || d < -1e-9 {
+		t.Fatalf("total %v is not the sum of phases %+v", cc.Value, cc.Phases)
+	}
+}

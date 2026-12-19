@@ -5,6 +5,7 @@ import { api, qs } from "../lib/api";
 import { useMe, useRange } from "../lib/hooks";
 import { num } from "../lib/format";
 import { Card, Empty, ErrorBox, Skel } from "./ui";
+import { ImpactComparison } from "./ImpactComparison";
 
 interface Scenario { key: string; name: string; about: string; scenarioId: string; url: string }
 interface Project { name: string; sections: number; asphaltT: number }
@@ -13,7 +14,7 @@ interface Figure { value: number; unit: string; basis: string; provenance: strin
 interface Figures { project: string; country: string; sections: number; asphaltT: number; values: Record<string, Figure> }
 interface Override { name: string; alias: string; unit: string; template: string; value: string; label?: string; basis: string; provenance: string }
 interface Plan { scenario: Scenario; overrides: Override[] | null; kept: { parameterName: string; alias: string }[] | null; error?: string }
-interface Result { name: string; value: number; unit: string }
+interface Result { name: string; value: number; unit: string; phases?: { phase: string; value: number }[] }
 interface Assessment { runId: string; project: string; scenario: string; results: Result[] | null; error?: string; createdAt: string }
 
 const FIGURES: [string, string][] = [
@@ -104,6 +105,11 @@ export function GretaPanel() {
                   </tbody>
                 </table>
               </div>
+              {latest.as_is?.results?.length && latest.to_be?.results?.length && latest.as_is.runId === latest.to_be.runId ? (
+                <ImpactComparison base={latest.as_is.results} alt={latest.to_be.results} at={latest.to_be.createdAt}
+                  baseName={info.data?.scenarios.find((s) => s.key === "as_is")?.name ?? "AS IS"}
+                  altName={info.data?.scenarios.find((s) => s.key === "to_be")?.name ?? "TO BE"} />
+              ) : null}
               <div className="grid gap-4 xl:grid-cols-2">
                 {(plan.data?.plans.length ? plan.data.plans : (info.data?.scenarios ?? []).map((s) => ({ scenario: s, overrides: null, kept: null } as Plan))).map((p) => {
                   const run = latest[p.scenario.key];
@@ -135,12 +141,10 @@ export function GretaPanel() {
                       )}
                       {p.kept && p.kept.length > 0 && <p className="mt-2 text-[11.5px] text-muted">Kept at GRETA's stored value (not in the records): {p.kept.map((k) => k.alias || k.parameterName).join(", ")}.</p>}
                       {run && (
-                        <div className="mt-3 border-t border-[var(--border)] pt-3">
+                        <div className="mt-3 border-t border-[var(--line)] pt-3">
                           <div className="mb-1.5 text-[12px] font-semibold">Last assessment · {new Date(run.createdAt).toLocaleString()}</div>
                           {run.error ? <p className="text-[12.5px] text-critical">{run.error}</p> : (
-                            <ul className="flex flex-col gap-0.5 text-[12.5px]">
-                              {(run.results ?? []).map((r, i) => <li key={i} className="flex justify-between gap-3"><span className="text-text-2">{r.name || "Result " + (i + 1)}</span><span className="num">{sig(r.value)} {r.unit}</span></li>)}
-                            </ul>
+                            <Headline results={run.results ?? []} />
                           )}
                         </div>
                       )}
@@ -154,5 +158,18 @@ export function GretaPanel() {
         </div>
       )}
     </Card>
+  );
+}
+
+// Headline is the scenario's climate change result; the full set is in the comparison above.
+function Headline({ results }: { results: Result[] }) {
+  if (results.length === 0) return <p className="text-[12.5px] text-muted">GRETA returned no impact results.</p>;
+  const cc = results.find((r) => r.name === "climate change") ?? results[0];
+  const split = cc.phases?.map((p) => `${p.phase}: ${sig(p.value)} ${cc.unit}`).join("\n");
+  return (
+    <p className="flex justify-between gap-3 text-[12.5px]" title={split}>
+      <span className="text-text-2">{cc.name || "Result"} · {results.length} indicators</span>
+      <span className="num font-semibold">{sig(cc.value)} {cc.unit}</span>
+    </p>
   );
 }

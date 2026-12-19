@@ -16,6 +16,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"sort"
 	"strings"
 	"time"
 )
@@ -123,10 +124,74 @@ type Request struct {
 // an array of assessment results; Name, Value and Unit are read from the
 // fields it uses, Raw keeps the element as GRETA sent it.
 type Result struct {
-	Name  string          `json:"name"`
-	Value float64         `json:"value"`
-	Unit  string          `json:"unit"`
-	Raw   json.RawMessage `json:"raw"`
+	Name   string          `json:"name"`
+	Value  float64         `json:"value"`
+	Unit   string          `json:"unit"`
+	Phases []PhaseValue    `json:"phases,omitempty"`
+	Raw    json.RawMessage `json:"raw,omitempty"`
+}
+
+// PhaseValue is one life-cycle phase's share of an impact category.
+type PhaseValue struct {
+	Phase string  `json:"phase"`
+	Value float64 `json:"value"`
+}
+
+// lcaDTO is GRETA's LCAAssessmentResultDto: impacts per life-cycle phase.
+type lcaDTO struct {
+	PhaseResults []struct {
+		PhaseName string `json:"phaseName"`
+		Node      struct {
+			ImpactList []struct {
+				Name  string  `json:"name"`
+				Value float64 `json:"value"`
+				Unit  string  `json:"unit"`
+			} `json:"impactList"`
+		} `json:"nodeImpactResult"`
+	} `json:"phaseResults"`
+}
+
+// parseLCA turns LCAAssessmentResultDto items into one result per impact
+// category, summed over the phases, climate change first.
+func parseLCA(items []json.RawMessage) []Result {
+	var out []Result
+	idx := map[string]int{}
+	for _, it := range items {
+		var d lcaDTO
+		if json.Unmarshal(it, &d) != nil {
+			continue
+		}
+		for _, ph := range d.PhaseResults {
+			for _, im := range ph.Node.ImpactList {
+				key := im.Name + "|" + im.Unit
+				i, ok := idx[key]
+				if !ok {
+					i = len(out)
+					idx[key] = i
+					out = append(out, Result{Name: im.Name, Unit: im.Unit})
+				}
+				out[i].Value += im.Value
+				out[i].Phases = append(out[i].Phases, PhaseValue{Phase: ph.PhaseName, Value: im.Value})
+			}
+		}
+	}
+	rank := func(n string) int {
+		switch {
+		case n == "climate change":
+			return 0
+		case strings.HasPrefix(n, "climate change"):
+			return 1
+		}
+		return 2
+	}
+	sort.SliceStable(out, func(a, b int) bool {
+		ra, rb := rank(out[a].Name), rank(out[b].Name)
+		if ra != rb {
+			return ra < rb
+		}
+		return out[a].Name < out[b].Name
+	})
+	return out
 }
 
 // Client calls the GRETA API with a bearer token.
@@ -228,6 +293,9 @@ func ParseResults(raw json.RawMessage) ([]Result, error) {
 		if items == nil {
 			items = []json.RawMessage{raw}
 		}
+	}
+	if lca := parseLCA(items); len(lca) > 0 {
+		return lca, nil
 	}
 	out := make([]Result, 0, len(items))
 	for _, it := range items {

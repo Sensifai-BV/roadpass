@@ -1,0 +1,98 @@
+[
+ {
+  "type": "LCAAssessmentResultDto",
+  "assessmentType": "LCA",
+  "phaseResults": [
+   {
+    "phaseId": "d3ddc1c8-a3cb-43f8-8651-2ba46673ff79",
+    "phaseName": "management of LDPE rejects",
+    "nodeImpactResult": {
+     "name": "waste management of LDPE rejects",
+     "refId": "management of LDPE rejects",
+     "children": [],
+     "impactList": [
+      {
+       "refId": "7bb0ddb2-eec5-42fb-827c-34b13bd7a9d5",
+       "name": "acidification",
+       "percentage": 100.0,
+       "value": 0.0014119391965976998,
+       "unit": "mol H+-Eq",
+       "selfImpact": 0.0
+      },
+      {
+       "refId": "1a0b55c7-46dd-49c5-8495-b8be84b6298a",
+       "name": "climate change",
+       "percentage": 100.0,
+       "value": 9.576562173125229,
+       "unit": "kg CO2-Eq",
+       "selfImpact": 0.0
+      },
+      {
+       "refId": "c249af73-a179-4488-b88f-bbfb3ad2405f",
+       "name": "climate change: fossil",
+       "percentage": 100.0,
+       "value": 9.57636435903359,
+       "unit": "kg CO2-Eq",
+       "selfImpact": 0.0
+      }
+     ],
+     "referenceUnitConversionFactor": 0.0,
+     "conversionFactor": 0.0,
+     "amount": 1.0,
+     "exchangeAmount": 0.0,
+     "unit": "t",
+     "nodeType": null,
+     "itemId": null,
+     "formulaAmount": null,
+     "costFormula": null,
+     "item": false
+    }
+   },
+   {
+    "phaseId": "13d6aff7-cb18-4f4b-b932-7b3da123e852",
+    "phaseName": "production of hot-mix asphalt at the plant gate",
+    "nodeImpactResult": {
+     "name": "production of hot-mix asphalt",
+     "refId": "production of hot-mix asphalt at the plant gate",
+     "children": [],
+     "impactList": [
+      {
+       "refId": "7bb0ddb2-eec5-42fb-827c-34b13bd7a9d5",
+       "name": "acidification",
+       "percentage": 100.0,
+       "value": 0.400872990473106,
+       "unit": "mol H+-Eq",
+       "selfImpact": 0.0
+      },
+      {
+       "refId": "1a0b55c7-46dd-49c5-8495-b8be84b6298a",
+       "name": "climate change",
+       "percentage": 100.0,
+       "value": 89.7293230722655,
+       "unit": "kg CO2-Eq",
+       "selfImpact": 0.0
+      },
+      {
+       "refId": "c249af73-a179-4488-b88f-bbfb3ad2405f",
+       "name": "climate change: fossil",
+       "percentage": 100.0,
+       "value": 89.57691417995011,
+       "unit": "kg CO2-Eq",
+       "selfImpact": 0.0
+      }
+     ],
+     "referenceUnitConversionFactor": 0.0,
+     "conversionFactor": 0.0,
+     "amount": 1.0,
+     "exchangeAmount": 0.0,
+     "unit": "t",
+     "nodeType": null,
+     "itemId": null,
+     "formulaAmount": null,
+     "costFormula": null,
+     "item": false
+    }
+   }
+  ]
+ }
+]
