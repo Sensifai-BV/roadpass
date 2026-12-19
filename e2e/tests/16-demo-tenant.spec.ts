@@ -49,9 +49,9 @@ test("the workspace is built and every named role signs in with the shared passw
   expect((await wrong.post("/api/v1/auth/login", { data: { email: ROLES.admin, password: "not-the-password" } })).status()).toBe(401);
 });
 
-test("the sign-in page works in the browser and the banner says it is a demo", async ({ page }) => {
+test("the sign-in page works in the browser and shows no demo banner", async ({ page }) => {
   await uiLogin(page, ROLES.admin);
-  await expect(page.getByText("Demo workspace.")).toBeVisible();
+  await expect(page.getByText("Demo workspace.")).toHaveCount(0);
   await page.screenshot({ path: test.info().outputPath("overview.png"), fullPage: true });
 });
 

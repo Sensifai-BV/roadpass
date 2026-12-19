@@ -201,6 +201,12 @@ func (s *Server) routes(mux *http.ServeMux) {
 	// exports
 	mux.HandleFunc("GET /api/v1/exports/greta.csv", s.with(viewer, s.exportGRETA))
 
+	// GRETA sustainability platform: the stored AS IS / TO BE scenarios assessed with an org's figures
+	mux.HandleFunc("GET /api/v1/greta", s.with(viewer, s.gretaInfo))
+	mux.HandleFunc("GET /api/v1/greta/plan", s.with(viewer, s.gretaPlan))
+	mux.HandleFunc("POST /api/v1/greta/assess", s.with(editor, s.gretaAssess))
+	mux.HandleFunc("GET /api/v1/greta/assessments", s.with(viewer, s.gretaAssessments))
+
 	// operator
 	// platform console (SaaS manager: the operator's admins)
 	pm := guard{operator: true, role: "admin"}

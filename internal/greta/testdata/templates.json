@@ -1,0 +1,386 @@
+[
+ {
+  "gid": "6b128230664304f969c5c70f",
+  "name": "ROADPASS - AS IS",
+  "version": 5,
+  "parameters": [
+   {
+    "parameterName": "TON_WASTE_LDPE",
+    "parameterType": "NUMERIC",
+    "type": "AMOUNT_CHANGE",
+    "value": "1",
+    "alias": "waste LDPE managed [ton]",
+    "unitOfMeasure": "t"
+   },
+   {
+    "parameterName": "PERC_LANDFILLED",
+    "parameterType": "NUMERIC",
+    "type": "AMOUNT_CHANGE",
+    "value": "90.8",
+    "alias": "share of waste LDPE landfilled [%]",
+    "unitOfMeasure": "Item(s)"
+   },
+   {
+    "parameterName": "PERC_INCINERATED",
+    "parameterType": "FORMULA",
+    "type": "AMOUNT_CHANGE",
+    "value": "9.200000000000003",
+    "alias": "share of waste LDPE incinerated [%]",
+    "unitOfMeasure": "Item(s)",
+    "formula": "100 - PERC_LANDFILLED"
+   },
+   {
+    "parameterName": "KWH_ELECTRICITY",
+    "parameterType": "NUMERIC",
+    "type": "AMOUNT_CHANGE",
+    "value": "0",
+    "alias": "Plant Electricity Use [kWh/t]",
+    "unitOfMeasure": "kWh"
+   },
+   {
+    "parameterName": "MJ_HEAT",
+    "parameterType": "NUMERIC",
+    "type": "AMOUNT_CHANGE",
+    "value": "0",
+    "alias": "Burner Fuel Energy [MJ/t]",
+    "unitOfMeasure": "MJ"
+   },
+   {
+    "parameterName": "1387fb34-3937-4f6c-a043-39ed5465ada4",
+    "parameterType": "OPTION",
+    "type": "FLOW_SWITCH",
+    "value": "313e0e0c-ec45-43c0-855a-a035ea4507c4_77bd51eb-01fc-4624-81e4-b7e71f2ccaad",
+    "alias": "heat alternatives",
+    "unitOfMeasure": "MJ",
+    "options": [
+     {
+      "label": "heat and power co-generation, biogas, gas engine - Spain",
+      "value": "9621a2cb-3b1d-449c-89ae-8b235fda5638_0e518f27-88dd-4e38-aeda-d3234d5db677"
+     },
+     {
+      "label": "heat and power co-generation, natural gas, conventional power plant, 100MW electrical - Spain",
+      "value": "313e0e0c-ec45-43c0-855a-a035ea4507c4_77bd51eb-01fc-4624-81e4-b7e71f2ccaad"
+     },
+     {
+      "label": "heat, from municipal waste incineration to generic market for heat, district or industrial, other than natural gas - Spain",
+      "value": "a9bc465c-3708-4ddc-bd78-bb84a182780d_9b6a1f9e-044c-4c70-9cb4-60f475c9d9b8"
+     },
+     {
+      "label": "heat and power co-generation, oil - Spain",
+      "value": "492feba3-72bf-4f9c-a9c4-8380279b57aa_9b6a1f9e-044c-4c70-9cb4-60f475c9d9b8"
+     }
+    ]
+   },
+   {
+    "parameterName": "RF_ASPHALT",
+    "parameterType": "NUMERIC",
+    "type": "AMOUNT_CHANGE",
+    "value": "1",
+    "alias": "Asphalt mix produced [t]",
+    "unitOfMeasure": "t"
+   },
+   {
+    "parameterName": "KM_SITE",
+    "parameterType": "NUMERIC",
+    "type": "AMOUNT_CHANGE",
+    "value": "0",
+    "alias": "Asphalt delivery distance [km]",
+    "unitOfMeasure": "km"
+   },
+   {
+    "parameterName": "PERC_AGGREGATES",
+    "parameterType": "NUMERIC",
+    "type": "AMOUNT_CHANGE",
+    "value": "0",
+    "alias": "Aggregates content of mix [%]",
+    "unitOfMeasure": "Item(s)"
+   },
+   {
+    "parameterName": "TON_AGGREGATES",
+    "parameterType": "FORMULA",
+    "type": "AMOUNT_CHANGE",
+    "value": "0",
+    "alias": "Aggregates in the asphalt mix [t]",
+    "unitOfMeasure": "t",
+    "formula": "(PERC_AGGREGATES/100) * RF_ASPHALT "
+   },
+   {
+    "parameterName": "PERC_RAP",
+    "parameterType": "NUMERIC",
+    "type": "AMOUNT_CHANGE",
+    "value": "0",
+    "alias": "Reclaimed asphalt (RAP) content in the aggregates [%]",
+    "unitOfMeasure": "Item(s)"
+   },
+   {
+    "parameterName": "PERC_BITUMEN",
+    "parameterType": "NUMERIC",
+    "type": "AMOUNT_CHANGE",
+    "value": "0",
+    "alias": "Bitumen content of asphalt mix [%]",
+    "unitOfMeasure": "Item(s)"
+   },
+   {
+    "parameterName": "TON_BITUMEN",
+    "parameterType": "FORMULA",
+    "type": "AMOUNT_CHANGE",
+    "value": "0",
+    "alias": "Bitumen in the asphalt mix [t]",
+    "unitOfMeasure": "t",
+    "formula": "PERC_BITUMEN/100 * RF_ASPHALT"
+   },
+   {
+    "parameterName": "202719eb-b31a-415a-a1a8-3e5a889945fc",
+    "parameterType": "OPTION",
+    "type": "FLOW_SWITCH",
+    "value": "3b1e8b4c-2ee0-466f-adbb-8efb6170b45b_dd92dcd7-448b-483b-9c81-612d5f688c73",
+    "alias": "bitumen alternatives",
+    "unitOfMeasure": "kg",
+    "options": [
+     {
+      "label": "bitumen seal production - Europe",
+      "value": "3b1e8b4c-2ee0-466f-adbb-8efb6170b45b_dd92dcd7-448b-483b-9c81-612d5f688c73"
+     },
+     {
+      "label": "bitumen seal production, polymer EP4 flame retardant - Europe",
+      "value": "4b166490-7caa-4c05-8c57-350ca657c527_4ec1df80-057c-4c0f-b0c8-a8824a83a259"
+     },
+     {
+      "label": "bitumen seal production, VA4 - Europe",
+      "value": "f1c097a0-598b-402c-b51c-b6bbf31c7235_24c0f190-0e81-489a-af25-9b125ad44f20"
+     },
+     {
+      "label": "bitumen seal production, Alu80 - Europe",
+      "value": "cd59ea4e-a81a-4934-b22e-aef2417d63de_11d16b61-0cc3-48d0-940e-a542c486ed92"
+     },
+     {
+      "label": "bitumen seal production, V60 - Europe",
+      "value": "dccdb58e-ef22-4773-bebc-140a94b1c007_f281fd6c-d0fc-4927-8d57-504dc487bc02"
+     }
+    ]
+   },
+   {
+    "parameterName": "KM_BITUMEN",
+    "parameterType": "NUMERIC",
+    "type": "AMOUNT_CHANGE",
+    "value": "0",
+    "alias": "Bitumen supply distance [km]",
+    "unitOfMeasure": "km"
+   },
+   {
+    "parameterName": "PERC_LDPE_VIRGIN",
+    "parameterType": "NUMERIC",
+    "type": "AMOUNT_CHANGE",
+    "value": "0",
+    "alias": "Virgin polymer modifier content [%]",
+    "unitOfMeasure": "Item(s)"
+   },
+   {
+    "parameterName": "TON_LDPE_VIRGIN",
+    "parameterType": "FORMULA",
+    "type": "AMOUNT_CHANGE",
+    "value": "0",
+    "alias": "Virgin polymer modifier in the asphalt mix [t]",
+    "unitOfMeasure": "t",
+    "formula": "PERC_LDPE_VIRGIN/100 * RF_ASPHALT"
+   },
+   {
+    "parameterName": "PERC_TOTAL",
+    "parameterType": "FORMULA",
+    "type": "AMOUNT_CHANGE",
+    "value": "0",
+    "alias": "Total mix composition check [%]",
+    "unitOfMeasure": "Item(s)",
+    "formula": "PERC_AGGREGATES + PERC_BITUMEN + PERC_LDPE_VIRGIN"
+   }
+  ]
+ },
+ {
+  "gid": "6b12c051664304f969c5c710",
+  "name": "ROADPASS - TO BE",
+  "version": 2,
+  "parameters": [
+   {
+    "parameterName": "RF_ASPHALT",
+    "parameterType": "NUMERIC",
+    "type": "AMOUNT_CHANGE",
+    "value": "1",
+    "alias": "Asphalt mix produced [t]",
+    "unitOfMeasure": "t"
+   },
+   {
+    "parameterName": "KM_SITE",
+    "parameterType": "NUMERIC",
+    "type": "AMOUNT_CHANGE",
+    "value": "0",
+    "alias": "Asphalt delivery distance [km]",
+    "unitOfMeasure": "km"
+   },
+   {
+    "parameterName": "KWH_ELECTRICITY",
+    "parameterType": "NUMERIC",
+    "type": "AMOUNT_CHANGE",
+    "value": "0",
+    "alias": "Plant Electricity Use [kWh/t]",
+    "unitOfMeasure": "kWh"
+   },
+   {
+    "parameterName": "MJ_HEAT",
+    "parameterType": "NUMERIC",
+    "type": "AMOUNT_CHANGE",
+    "value": "0",
+    "alias": "Burner Fuel Energy [MJ/t]",
+    "unitOfMeasure": "MJ"
+   },
+   {
+    "parameterName": "3453a0e6-5c36-468c-8ed9-1ead643b34bb",
+    "parameterType": "OPTION",
+    "type": "FLOW_SWITCH",
+    "value": "b00ebf0c-c933-4f22-8817-afbb9c9eeb63_77bd51eb-01fc-4624-81e4-b7e71f2ccaad",
+    "alias": "heat alternatives",
+    "unitOfMeasure": "MJ",
+    "options": [
+     {
+      "label": "heat, from municipal waste incineration to generic market for heat, district or industrial, other than natural gas - Spain",
+      "value": "929bfa15-2132-468d-bd82-c9edd81403b7_9b6a1f9e-044c-4c70-9cb4-60f475c9d9b8"
+     },
+     {
+      "label": "heat and power co-generation, oil - Spain",
+      "value": "387282d2-e580-4a4c-a556-bff6961b5f97_9b6a1f9e-044c-4c70-9cb4-60f475c9d9b8"
+     },
+     {
+      "label": "heat and power co-generation, natural gas, conventional power plant, 100MW electrical - Spain",
+      "value": "b00ebf0c-c933-4f22-8817-afbb9c9eeb63_77bd51eb-01fc-4624-81e4-b7e71f2ccaad"
+     },
+     {
+      "label": "heat and power co-generation, biogas, gas engine - Spain",
+      "value": "0baa3e67-5268-431b-8946-bc992c63b19b_0e518f27-88dd-4e38-aeda-d3234d5db677"
+     }
+    ]
+   },
+   {
+    "parameterName": "PERC_AGGREGATES",
+    "parameterType": "NUMERIC",
+    "type": "AMOUNT_CHANGE",
+    "value": "94.77",
+    "alias": "Aggregates content of mix [%]",
+    "unitOfMeasure": "Item(s)"
+   },
+   {
+    "parameterName": "TON_AGGREGATES",
+    "parameterType": "FORMULA",
+    "type": "AMOUNT_CHANGE",
+    "value": "0.9477",
+    "alias": "Aggregates in the asphalt mix [t]",
+    "unitOfMeasure": "t",
+    "formula": "RF_ASPHALT * (PERC_AGGREGATES/100)"
+   },
+   {
+    "parameterName": "PERC_RAP",
+    "parameterType": "NUMERIC",
+    "type": "AMOUNT_CHANGE",
+    "value": "0",
+    "alias": "Reclaimed asphalt (RAP) content in the aggregates [%]",
+    "unitOfMeasure": "Item(s)"
+   },
+   {
+    "parameterName": "PERC_BITUMEN",
+    "parameterType": "NUMERIC",
+    "type": "AMOUNT_CHANGE",
+    "value": "4.69",
+    "alias": "Bitumen content of asphalt mix [%]",
+    "unitOfMeasure": "Item(s)"
+   },
+   {
+    "parameterName": "TON_BITUMEN",
+    "parameterType": "FORMULA",
+    "type": "AMOUNT_CHANGE",
+    "value": "0.046900000000000004",
+    "alias": "Bitumen in the asphalt mix [t]",
+    "unitOfMeasure": "t",
+    "formula": "(PERC_BITUMEN/100) * RF_ASPHALT"
+   },
+   {
+    "parameterName": "ce9c4b4f-fbd7-4011-b6f8-a62124543ac6",
+    "parameterType": "OPTION",
+    "type": "FLOW_SWITCH",
+    "value": "c2943b2f-6b00-4d2a-b03d-a22b40fae751_dd92dcd7-448b-483b-9c81-612d5f688c73",
+    "alias": "bitumen alternatives",
+    "unitOfMeasure": "kg",
+    "options": [
+     {
+      "label": "bitumen seal production - Europe",
+      "value": "c2943b2f-6b00-4d2a-b03d-a22b40fae751_dd92dcd7-448b-483b-9c81-612d5f688c73"
+     },
+     {
+      "label": "bitumen seal production, VA4 - Europe",
+      "value": "d0717253-a39e-40cb-877a-37d9cd96daac_24c0f190-0e81-489a-af25-9b125ad44f20"
+     },
+     {
+      "label": "bitumen seal production, polymer EP4 flame retardant - Europe",
+      "value": "a3942692-1480-4438-90f0-92dee4a1b29b_4ec1df80-057c-4c0f-b0c8-a8824a83a259"
+     },
+     {
+      "label": "bitumen seal production, V60 - Europe",
+      "value": "4306539b-e9cd-4a3f-893b-c616d8cfd053_f281fd6c-d0fc-4927-8d57-504dc487bc02"
+     },
+     {
+      "label": "bitumen seal production, Alu80 - Europe",
+      "value": "13ccfdcd-e89a-4e9f-b368-4ef9824551bb_11d16b61-0cc3-48d0-940e-a542c486ed92"
+     }
+    ]
+   },
+   {
+    "parameterName": "KM_BITUMEN",
+    "parameterType": "NUMERIC",
+    "type": "AMOUNT_CHANGE",
+    "value": "0",
+    "alias": "Bitumen supply distance [km]",
+    "unitOfMeasure": "km"
+   },
+   {
+    "parameterName": "PERC_LDPE_RECYCLED",
+    "parameterType": "NUMERIC",
+    "type": "AMOUNT_CHANGE",
+    "value": "0.5055",
+    "alias": "Recycled LDPE additive content [%]",
+    "unitOfMeasure": "Item(s)"
+   },
+   {
+    "parameterName": "TON_LDPE_RECYCLED",
+    "parameterType": "FORMULA",
+    "type": "AMOUNT_CHANGE",
+    "value": "0.005055",
+    "alias": "Recycled LDPE additive in the asphalt mix [t]",
+    "unitOfMeasure": "t",
+    "formula": "(PERC_LDPE_RECYCLED/100)*RF_ASPHALT"
+   },
+   {
+    "parameterName": "PERC_LDPE_VIRGIN",
+    "parameterType": "NUMERIC",
+    "type": "AMOUNT_CHANGE",
+    "value": "0.037",
+    "alias": "Virgin polymer carrier content [%]",
+    "unitOfMeasure": "Item(s)"
+   },
+   {
+    "parameterName": "TON_LDPE_VIRGIN",
+    "parameterType": "FORMULA",
+    "type": "AMOUNT_CHANGE",
+    "value": "0.00037",
+    "alias": "Virgin polymer carrier in the asphalt mix [t]",
+    "unitOfMeasure": "t",
+    "formula": "(PERC_LDPE_VIRGIN/100)*RF_ASPHALT"
+   },
+   {
+    "parameterName": "PERC_TOTAL",
+    "parameterType": "FORMULA",
+    "type": "AMOUNT_CHANGE",
+    "value": "100.0025",
+    "alias": "Total mix composition check [%]",
+    "unitOfMeasure": "Item(s)",
+    "formula": "PERC_AGGREGATES + PERC_BITUMEN + PERC_LDPE_VIRGIN + PERC_LDPE_RECYCLED"
+   }
+  ]
+ }
+]

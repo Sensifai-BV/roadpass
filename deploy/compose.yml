@@ -39,6 +39,9 @@ x-app: &app
     TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
     TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
     TURNSTILE_VERIFY_URL: ${TURNSTILE_VERIFY_URL:-https://challenges.cloudflare.com/turnstile/v0/siteverify}
+    # GRETA life-cycle assessment (CIRCULOOS); unset token = off.
+    GRETA_TOKEN: ${GRETA_TOKEN:-}
+    GRETA_BASE_URL: ${GRETA_BASE_URL:-https://api.greta.test.spslab.ch}
     DEMO_MODE: "1"
     DEMO_TENANT: ${DEMO_TENANT:-0}
     DEMO_TENANT_PASSWORD: ${DEMO_TENANT_PASSWORD:-roadpass-demo-2026}

@@ -380,13 +380,6 @@ export function Shell() {
             )}
           </header>
           <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 pb-16 pt-3 md:px-7">
-            {me.data?.org.demo && (
-              <div role="note" className="mb-4 flex items-start gap-3 rounded-2xl bg-[var(--accent-soft)] px-4 py-3 text-[13px] text-text-2">
-                <ShieldCheck size={18} className="mt-0.5 shrink-0 text-accent-ink" aria-hidden />
-                <div><b className="text-text">Demo workspace.</b> Route 740 quantities are public MoDOT figures; everything else is simulated. You can enter a limited amount of data;
-                  it is all reset every day, and invitations, API keys and outgoing alerts are switched off.</div>
-              </div>
-            )}
             {pendingBanner}
             <Outlet />
           </main>

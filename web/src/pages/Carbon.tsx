@@ -8,6 +8,7 @@ import { mass, num, massParts, delta } from "../lib/format";
 import { Card, PageHeader, Skel, Stat } from "../components/ui";
 import { TimeChart, pivot } from "../components/charts/TimeChart";
 import { BarList } from "../components/charts/BarList";
+import { GretaPanel } from "../components/GretaPanel";
 
 export default function Carbon() {
   const ov = useAnalytics<Overview>("overview");
@@ -103,6 +104,7 @@ export default function Carbon() {
           </table>
         </Card>
       </div>
+      <div className="mt-4"><GretaPanel /></div>
     </div>
   );
 }

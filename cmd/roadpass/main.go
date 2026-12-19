@@ -7,6 +7,7 @@
 //	roadpass project    project Postgres records into ClickHouse (--rebuild)
 //	roadpass ledger     register signing keys and seal records on Fabric once
 //	roadpass circuloos  export sealed passports to the CIRCULOOS Data Platform (NGSI-LD) and verify the read-back
+//	roadpass greta      assess a project in the GRETA AS IS / TO BE scenarios (-list, -dry-run)
 //	roadpass setup-link print a first-run setup link (fresh installation only)
 //	roadpass health     exit 0 when the local server answers /healthz (container health check)
 package main
@@ -52,6 +53,7 @@ func main() {
 		"health":     cmdHealth,
 		"setup-link": cmdSetupLink,
 		"circuloos":  cmdCirculoos,
+		"greta":      cmdGreta,
 	}
 	fn, ok := cmds[os.Args[1]]
 	if !ok {
@@ -65,7 +67,7 @@ func main() {
 }
 
 func usage() {
-	fmt.Fprintln(os.Stderr, `usage: roadpass <serve|worker|migrate|seed|project|ledger|circuloos|setup-link|health> [flags]`)
+	fmt.Fprintln(os.Stderr, `usage: roadpass <serve|worker|migrate|seed|project|ledger|circuloos|greta|setup-link|health> [flags]`)
 }
 
 func setupLog(cfg config.Config) {

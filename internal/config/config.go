@@ -57,6 +57,9 @@ type Config struct {
 	TileAttribution                                               string
 	// Cloudflare Turnstile on the public contact form (both empty: no challenge).
 	TurnstileSiteKey, TurnstileSecret, TurnstileVerifyURL string
+	// GRETA sustainability platform (CIRCULOOS): API base and the long-term
+	// bearer token SUPSI issues for the ROADPASS realm (empty: integration off).
+	GretaBaseURL, GretaToken string
 }
 
 // fileOrEnv reads K, or the file named by K_FILE (Docker/Kubernetes secrets).
@@ -111,6 +114,8 @@ func Load() (Config, error) {
 		RedisURL:           env("REDIS_URL", "redis://127.0.0.1:16379/0"),
 		SigningKey:         os.Getenv("SIGNING_MASTER_KEY"),
 		DemoMode:           envBool("DEMO_MODE"),
+		GretaBaseURL:       env("GRETA_BASE_URL", "https://api.greta.test.spslab.ch"),
+		GretaToken:         fileOrEnv("GRETA_TOKEN"),
 		DemoPublic:         envBool("DEMO_MODE_PUBLIC"),
 		DemoTenant:         envBool("DEMO_TENANT"),
 		DemoPassword:       fileOrEnv("DEMO_TENANT_PASSWORD"),

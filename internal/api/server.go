@@ -23,6 +23,7 @@ import (
 	"github.com/sensifai/roadpass/internal/analytics"
 	"github.com/sensifai/roadpass/internal/cache"
 	"github.com/sensifai/roadpass/internal/config"
+	"github.com/sensifai/roadpass/internal/greta"
 	"github.com/sensifai/roadpass/internal/ingest"
 	"github.com/sensifai/roadpass/internal/keyring"
 	"github.com/sensifai/roadpass/internal/ledger"
@@ -41,6 +42,7 @@ type Server struct {
 	Ledger   ledger.Client
 	Keyring  *keyring.Keyring
 	Notify   *alerts.Notifier
+	Greta    *greta.Service
 	Version  string
 	Started  time.Time
 	// DemoStatus reports the demo workspace on /readyz (nil when the demo tenant is off).
@@ -52,6 +54,9 @@ type Server struct {
 // Handler builds the router.
 func (s *Server) Handler() http.Handler {
 	s.keys = newKeyCache()
+	if s.Greta == nil {
+		s.Greta = &greta.Service{St: s.St, CH: s.CH, Client: greta.New(s.Cfg.GretaBaseURL, s.Cfg.GretaToken)}
+	}
 	mux := http.NewServeMux()
 	s.routes(mux)
 	var h http.Handler = mux

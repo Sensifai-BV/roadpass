@@ -40,6 +40,7 @@ func (s *Store) WipeOrgData(ctx context.Context, orgID string) error {
 		`DELETE FROM compliance_calibrations WHERE org_id = $1`,
 		`DELETE FROM compliance_schedules WHERE org_id = $1`,
 		`DELETE FROM compliance_attestations WHERE org_id = $1`,
+		`DELETE FROM greta_assessments WHERE org_id = $1`,
 		`DELETE FROM privacy_requests WHERE org_id = $1`,
 		`DELETE FROM api_keys WHERE org_id = $1`,
 		`DELETE FROM invitations WHERE org_id = $1`,

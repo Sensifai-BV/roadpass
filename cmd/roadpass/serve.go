@@ -16,6 +16,7 @@ import (
 	"github.com/sensifai/roadpass/internal/compliance"
 	"github.com/sensifai/roadpass/internal/config"
 	"github.com/sensifai/roadpass/internal/demo"
+	"github.com/sensifai/roadpass/internal/greta"
 	"github.com/sensifai/roadpass/internal/ingest"
 	"github.com/sensifai/roadpass/internal/keyring"
 	"github.com/sensifai/roadpass/internal/lca"
@@ -119,7 +120,8 @@ func cmdServe(ctx context.Context, cfg config.Config, args []string) error {
 	}
 	defer closeAll()
 	srv := &api.Server{Cfg: cfg, St: d.st, CH: d.ch, Cache: d.cache, Ledger: d.led, Keyring: d.keys, Notify: d.notify, Version: version, Started: time.Now(),
-		Ingest: &ingest.Service{St: d.st, Cache: d.cache, Keys: d.keys}, Passport: &passport.Builder{St: d.st}}
+		Ingest: &ingest.Service{St: d.st, Cache: d.cache, Keys: d.keys}, Passport: &passport.Builder{St: d.st},
+		Greta: &greta.Service{St: d.st, CH: d.ch, Client: greta.New(cfg.GretaBaseURL, cfg.GretaToken)}}
 	srv.AnnounceSetup(ctx)
 	var dm *demo.Manager
 	if cfg.DemoTenant {
