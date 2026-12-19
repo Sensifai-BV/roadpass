@@ -249,3 +249,15 @@ func TestRealTemplates(t *testing.T) {
 		}
 	}
 }
+
+// TestMixClosesExactly: the shares as sent add up to exactly 100 (GRETA's PERC_TOTAL check).
+func TestMixClosesExactly(t *testing.T) {
+	f := Figures{Values: map[string]Figure{FigBinder: {Value: 4.7}, FigDosage: {Value: 0.40420713}}}
+	var asIs Template
+	_ = json.Unmarshal([]byte(asIsTemplate), &asIs)
+	os := Overrides(f, Scenarios[0], &asIs)
+	sum := val(t, os, "PERC_AGGREGATES") + val(t, os, "PERC_BITUMEN") + val(t, os, "PERC_LDPE_VIRGIN")
+	if math.Abs(sum-100) > 1e-9 {
+		t.Fatalf("mix sums to %.9f", sum)
+	}
+}

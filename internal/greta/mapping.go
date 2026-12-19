@@ -206,7 +206,12 @@ func Overrides(f Figures, sc Scenario, t *Template) []Override {
 		if basis == "" {
 			basis = fig.Basis
 		}
-		out = append(out, Override{Name: name, Alias: p.Alias, Unit: p.Unit, Template: p.Value, Value: fmtNum(v), Basis: basis, Provenance: fig.Provenance})
+		val := fmtNum(v)
+		if name == "PERC_AGGREGATES" {
+			// The remainder keeps every digit of the shares it closes (no 6-digit rounding).
+			val = strconv.FormatFloat(math.Round(v*1e9)/1e9, 'f', -1, 64)
+		}
+		out = append(out, Override{Name: name, Alias: p.Alias, Unit: p.Unit, Template: p.Value, Value: val, Basis: basis, Provenance: fig.Provenance})
 	}
 	get := func(k string) (Figure, bool) { x, ok := f.Values[k]; return x, ok }
 
@@ -237,7 +242,8 @@ func Overrides(f Figures, sc Scenario, t *Template) []Override {
 	if hasBinder && hasDosage {
 		src := binder
 		src.Provenance = mergeProv(binder.Provenance, dosage.Provenance)
-		set("PERC_AGGREGATES", 100-binder.Value-dosage.Value, src, "Closes the mix mass balance: 100 − binder − polymer")
+		// From the values as sent, so GRETA's mix check (PERC_TOTAL) is exactly 100.
+		set("PERC_AGGREGATES", 100-sent(binder.Value)-sent(dosage.Value), src, "Closes the mix mass balance: 100 − binder − polymer")
 	}
 	if sc.Key == "as_is" {
 		if x, ok := get(FigRejectPerT); ok {
@@ -279,6 +285,12 @@ func mergeProv(a, b string) string {
 		return a
 	}
 	return provenance([]string{a, b})
+}
+
+// sent is v as fmtNum writes it.
+func sent(v float64) float64 {
+	x, _ := strconv.ParseFloat(fmtNum(v), 64)
+	return x
 }
 
 // fmtNum writes at most 6 significant digits, no exponent for ordinary values.
