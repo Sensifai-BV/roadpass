@@ -35,6 +35,7 @@ export default function Carbon() {
             ))}
           </div>
         } />
+      <div className="mb-4"><GretaPanel /></div>
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
         <Stat help={HELP.co2Avoided} label="CO₂e avoided" icon={<Leaf size={14} />} color="var(--s6)" value={a[0]} unit={a[1]} loading={ov.isLoading} delta={o ? delta(o.impact.avoidedKg, o.previous.avoidedKg) : null} hint="disposal + virgin polymer" />
         <Stat help="CO₂e avoided minus the recycling chain's own footprint: the climate gain that remains." label="Net benefit" icon={<Recycle size={14} />} color="var(--s2)" value={n[0]} unit={n[1]} loading={ov.isLoading} hint="after the recycling chain's own emissions" />
@@ -104,7 +105,6 @@ export default function Carbon() {
           </table>
         </Card>
       </div>
-      <div className="mt-4"><GretaPanel /></div>
     </div>
   );
 }
